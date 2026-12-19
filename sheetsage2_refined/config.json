@@ -1,0 +1,94 @@
+{
+  "name": "SheetSage2-Refined 0.5.0 (b3a-no-chord-beats + meter rescoring + quality rescoring, 2026-10-13; beat tracker beat-v7u, 2026-10-17; melody head melody-m4, 2026-10-18; section head section-s3, 2026-10-24; key head key-k10, 2026-10-27)",
+  "base_weights": "sheetsage2/model.safetensors",
+  "decoder": "decoder.safetensors",
+  "bar_features": {
+    "projection": "bar_features.safetensors",
+    "heads": [
+      "heads/bar-v5-f0.safetensors",
+      "heads/bar-v5-f1.safetensors"
+    ]
+  },
+  "rescoring": {
+    "downbeat": {
+      "head": [
+        "heads/bar-v5-f0.safetensors",
+        "heads/bar-v5-f1.safetensors"
+      ],
+      "weight": 1.0
+    },
+    "root": {
+      "head": "heads/chord-v1.safetensors",
+      "weight": 2.0
+    },
+    "bass": {
+      "head": "heads/chord-v1.safetensors",
+      "weight": 2.0
+    },
+    "quality": {
+      "head": "heads/chord-detail-c3.safetensors",
+      "weight": 1.0
+    },
+    "key": {
+      "head": "heads/multi-v2.safetensors",
+      "weight": 1.0
+    },
+    "key_boundary": {
+      "head": "heads/multi-v2.safetensors",
+      "weight": 1.0
+    },
+    "meter": {
+      "head": [
+        "heads/bar-v5-f0.safetensors",
+        "heads/bar-v5-f1.safetensors"
+      ],
+      "weight": 1.0
+    }
+  },
+  "beat_tracker": {
+    "head": "heads/beat-v7u.safetensors"
+  },
+  "melody_tracker": {
+    "head": "heads/melody-m4.safetensors",
+    "decoding": {
+      "onset_weight": 2.0,
+      "start_penalty": 0.5
+    }
+  },
+  "section_tracker": {
+    "head": "heads/section-s3.safetensors",
+    "decoding": {
+      "boundary_weight": 8.0,
+      "length_weight": 1.0,
+      "transition_weight": 0.0
+    }
+  },
+  "key_tracker": {
+    "head": "heads/key-k10.safetensors",
+    "decoding": {
+      "local_weight": 2.0,
+      "boundary_weight": 4.0,
+      "mode_tau": 0.5
+    }
+  },
+  "prompts": [
+    "timestamp",
+    "downbeat_meter",
+    "structure",
+    "key",
+    "chord_detail",
+    "melody_full"
+  ],
+  "mode_tau": 0.2,
+  "mode_counts": [
+    4935.0,
+    360.0,
+    95.0,
+    102.0,
+    376.0,
+    4234.0,
+    20.0,
+    10.0,
+    9.0
+  ]
+}

@@ -1,0 +1,24 @@
+# SynthABC: pip install -r requirements.txt   (Python 3.10+; tested with 3.12)
+# Install torch first the way https://pytorch.org says for your CUDA (the transcriber and the pitch spectrogram run on
+# the GPU named in synthabc.ini [compute]; the editor itself is fine on CPU). The vendored SheetSage2-Refined weights
+# are in sheetsage2_refined/; nothing is downloaded.
+
+# the editor
+PySide6>=6.6
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12       # decoding; needs libsndfile (bundled in the wheel)
+av>=12                # PyAV: every other audio container (opus, m4a, mp3, webm, ...)
+
+# the bundled transcriber (SheetSage2-Refined) and the pitch spectrogram
+torch>=2.2
+torchaudio>=2.2
+safetensors>=0.4
+
+# reading a minted track's abc_tokens.npy (YuE2's text tokenizer, models/yue2_tokenizer.json)
+tokenizers>=0.15
+
+# optional
+# numba>=0.58         # only python -m synthabc.transcribe.sheetsage2_refined.beats (the standalone beat tracker)
+# pyinstaller>=6      # only launcher/build_launcher.sh (the double-clickable binary)
+# pytest              # only tests/

@@ -3,7 +3,7 @@
 A Synthesizer V-style piano roll for the two-voice ABC sheets that YuE2 writes and SheetSage2 /
 SheetSage2-Refined export: a big window to fix a transcription against the recording it came from. 
 
-[![Watch the demo](UI-Demo.mp4)]
+
 
 ```bash
 SynthABC/SynthABC                                      # the double-clickable binary (also in the app menu as SynthABC)

@@ -1,7 +1,7 @@
 # SynthABC
 
 A Synthesizer V-style piano roll for the two-voice ABC sheets that YuE2 writes and SheetSage2 /
-SheetSage2-Refined export: a big window to fix a transcription against the recording it came from. 
+SheetSage2-Refined export: a big window to fix a transcription against the recording it came from. SynthABC is the python launcher binary only built for linux. Cuz we can't trust windows anymore. Strange times, huh?
 
 ![UI example](SynthABC-UI.png)
 
